@@ -48,17 +48,27 @@ export function About() {
               </h2>
               <div className="flex flex-col gap-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 <p>
-                  As the Co-Founder and CTO{" "}
+                  As the Co-Founder and CTO at{" "}
                   <Link
                     href="https://seatbase.io"
                     target="_blank"
                     className="text-zinc-800 dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
                   >
-                    @seatbase Technologies
-                  </Link>{" "}
+                    seatbase Technologies
+                  </Link>
                   , I bring 7+ years of full-stack engineering excellence to the
                   table. I specialize in architecting scalable enterprise solutions
-                  that currently serve millions of users worldwide.
+                  that currently serve millions of users worldwide. I also
+                  co-founded{" "}
+                  <Link
+                    href="https://getalesia.com"
+                    target="_blank"
+                    className="text-zinc-800 dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                  >
+                    Alesia, the on-device AI firewall
+                  </Link>{" "}
+                  that keeps sensitive data and Shadow AI in check across AI
+                  agents and tools, built at seatbase.
                 </p>
                 <p>
                   From my roots in{" "}

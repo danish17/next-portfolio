@@ -114,7 +114,7 @@ export function Hero() {
 
       {/* Hidden h1 for screen readers */}
       <h1 className="sr-only">
-        Danish Shakeel - Co-Founder &amp; CTO at seatbase.io, Engineer and Educator
+        Danish Shakeel - Co-Founder &amp; CTO at seatbase.io, Co-Founder at getalesia.com, Engineer and Educator
       </h1>
 
       {/* Bottom text — stacked on mobile, split on desktop */}
@@ -144,7 +144,7 @@ export function Hero() {
               letterSpacing: "-0.04em",
             }}
           >
-            Entreprenuer & Engineer
+            Entrepreneur & Engineer
           </div>
           <div
             className="text-zinc-800 dark:text-white"
@@ -166,6 +166,22 @@ export function Hero() {
               <Image
                 src="/seatbase-logo.svg"
                 alt="Seatbase logo"
+                width={12}
+                height={12}
+                className="h-[0.6em] w-auto align-middle dark:invert"
+              />
+            </a>
+            {" / "}
+            <a
+              href="https://getalesia.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-70 transition-opacity inline-flex items-baseline gap-1"
+            >
+              @getalesia.com
+              <Image
+                src="/alesia-logo.svg"
+                alt="Alesia logo"
                 width={12}
                 height={12}
                 className="h-[0.6em] w-auto align-middle dark:invert"
