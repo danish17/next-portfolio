@@ -56,6 +56,56 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://iamdani.sh/#person",
+      name: "Danish Shakeel",
+      description:
+        "Entrepreneur from Kashmir, based in Saarbrücken, Germany. Co-Founder and CTO at seatbase Technologies and Alesia.",
+      url: "https://iamdani.sh",
+      jobTitle: "Co-Founder and CTO",
+      homeLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Saarbrücken",
+          addressCountry: "DE",
+        },
+      },
+      worksFor: { "@id": "https://seatbase.io/#organization" },
+      founder: { "@id": "https://seatbase.io/#organization" },
+      sameAs: [
+        "https://iamdani.sh",
+        "https://danishshakeel.me",
+        "https://linkedin.com/in/danishshakeel",
+        "https://github.com/danish17",
+        "https://instagram.com/iamdanish17",
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://seatbase.io/#organization",
+      name: "seatbase Technologies",
+      url: "https://seatbase.io",
+      founder: { "@id": "https://iamdani.sh/#person" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://getalesia.com/#software",
+      name: "Alesia",
+      url: "https://getalesia.com",
+      description:
+        "On-device AI firewall that protects company data from leaking into AI tools and agents.",
+      applicationCategory: "SecurityApplication",
+      publisher: { "@id": "https://seatbase.io/#organization" },
+      creator: { "@id": "https://iamdani.sh/#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,6 +126,12 @@ export default function RootLayout({
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
         <script async src="/theme.js" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );
