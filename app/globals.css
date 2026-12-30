@@ -109,7 +109,7 @@ body {
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #303030;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -185,5 +185,67 @@ body {
   }
   html {
     @apply font-sans;
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: inherit;
+  }
+  a {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  .card-lift {
+    background-color: white;
+    box-shadow:
+      0 1px 1px rgb(52 56 40 / 0.03),
+      0 2px 2px rgb(52 56 40 / 0.03),
+      0 4px 4px rgb(52 56 40 / 0.03),
+      0 8px 8px rgb(52 56 40 / 0.03),
+      0 16px 16px rgb(52 56 40 / 0.03);
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 2px 3px rgb(52 56 40 / 0.025),
+      0 4px 6px rgb(52 56 40 / 0.03),
+      0 8px 12px rgb(52 56 40 / 0.035),
+      0 16px 24px rgb(52 56 40 / 0.04),
+      0 32px 48px rgb(52 56 40 / 0.045),
+      0 56px 80px rgb(52 56 40 / 0.04);
+  }
+  .card-lift div:has(> img) {
+    overflow: hidden;
+  }
+  .card-lift img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-lift:hover img {
+    transform: scale(1.06);
+  }
+  /* A shadow cannot show on black, so dark mode reads elevation from the surface getting lighter */
+  .dark .card-lift {
+    background-color: #0f0f11;
+    box-shadow: none;
+  }
+  .dark .card-lift:hover {
+    background-color: #242428;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-lift,
+    .card-lift:hover,
+    .card-lift:hover img {
+      transform: none;
+      transition: none;
+    }
   }
 }

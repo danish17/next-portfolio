@@ -1,17 +1,18 @@
 import Image from "next/image";
-import { ArrowUpRight, GithubLogo, LinkedinLogo, InstagramLogo, Link, EnvelopeSimple } from "./components/Icons";
+import { ArrowUpRight, GithubLogo, LinkedinLogo, InstagramLogo, PenNib, EnvelopeSimple } from "./components/Icons";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { FadeIn } from "./components/FadeIn";
 import { About } from "./components/About";
 import { fetchRecentPosts, fetchProjects, fetchTalks } from "./lib/graphql";
 import { fetchPublications } from "./lib/scholar";
+import { extraProjects, extraTalks } from "./lib/extras";
+import { HeroQuote } from "./components/Quote";
 import type { IPost, IProject, ITalk, TArticle } from "./lib/types";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { TalksSection } from "./components/TalksSection";
 import { ContactForm } from "./components/ContactForm";
 import { FooterEgg } from "./components/FooterEgg";
-import { KineticText } from "./components/KineticText";
 
 // ─── Blog helpers ──────────────────────────────────────────────────────────────
 
@@ -44,45 +45,6 @@ function estimateReadTime(text: string): string {
   return `${minutes} min read`;
 }
 
-const services = [
-  {
-    title: "Fractional CTO",
-    description:
-      "Strategic technical leadership without the full-time overhead. Architecture decisions, team structure, and technology roadmap for early-stage and scaling companies.",
-  },
-  {
-    title: "Product Consulting",
-    description:
-      "From napkin sketch to shipped product. User research, scoping, prototyping, and go-to-market strategy for SaaS and consumer products.",
-  },
-  {
-    title: "Full-Stack Development",
-    description:
-      "End-to-end web applications, APIs, and platforms built for scale. TypeScript, React, NestJS, PHP, Python, Postgres, MongoDB — from greenfield to enterprise migration.",
-  },
-  {
-    title: "WordPress Development",
-    description:
-      "Enterprise WordPress at scale. Former Engineering Lead at rtCamp, one of the world's leading WordPress agencies. Custom themes, plugins, Gutenberg blocks, and headless WP with Next.js.",
-  },
-  {
-    title: "AI Integration",
-    description:
-      "Practical AI that ships. LLM-powered features, RAG pipelines, agentic workflows, and internal tooling — no hype, just working software.",
-  },
-  {
-    title: "Growth Engineering",
-    description:
-      "Data-driven experimentation and conversion optimization. A/B testing infrastructure, analytics pipelines, and SEO-driven content engineering.",
-  },
-  {
-    title: "IT Consulting",
-    description:
-      "Stack assessments, infrastructure audits, cloud architecture reviews, and vendor selection for teams that need an outside perspective before committing.",
-  },
-];
-
-
 // ─── Shared section classes ────────────────────────────────────────────────────
 
 const sectionBase =
@@ -100,154 +62,85 @@ export default async function Page() {
   );
 
   const projectData = await fetchProjects();
-  const projects: IProject[] = projectData?.projects?.nodes ?? [];
+  const projects: IProject[] = [...(projectData?.projects?.nodes ?? []), ...extraProjects].sort(
+    (a, b) => b.date.localeCompare(a.date)
+  );
 
   const talkData = await fetchTalks();
-  const talks: ITalk[] = talkData?.talks?.nodes ?? [];
+  const talks: ITalk[] = [...extraTalks, ...(talkData?.talks?.nodes ?? [])];
 
   return (
     <>
       <Nav />
-      <Hero />
+      <HeroQuote>
+        <Hero />
+      </HeroQuote>
 
       <main>
-        {/* ── Blog ── */}
-        <section id="blog" className={sectionBase}>
+
+        {/* ── Projects ── */}
+        <section id="projects" className={sectionBase}>
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <FadeIn>
-              <div className="flex items-end justify-between mb-12 md:mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50">
-                  Blog.
-                </h2>
-                <a
-                  href="https://danishshakeel.me"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
-                >
-View All
-                  <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-
-              {blogPosts.length > 0 && (
-                <>
-                  {/* Featured post */}
-                  <a
-                    href={blogPosts[0].link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 mb-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-                  >
-                    {blogPosts[0].featuredImage?.node && (
-                      <div className="relative h-56 md:h-72 bg-zinc-100 dark:bg-zinc-800">
-                        <Image
-                          src={blogPosts[0].featuredImage.node.sourceUrl}
-                          alt={blogPosts[0].featuredImage.node.altText || stripHtml(blogPosts[0].title)}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="p-8 md:p-10">
-                      <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">
-                        {estimateReadTime(stripHtml(blogPosts[0].content))}
-                      </p>
-                      <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3 group-hover:opacity-60 transition-opacity">
-                        {stripHtml(blogPosts[0].title)}
-                      </h3>
-                      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
-                        {stripHtml(blogPosts[0].excerpt)}
-                      </p>
-                    </div>
-                  </a>
-
-                  {/* Two smaller posts */}
-                  {blogPosts.length > 1 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                      {blogPosts.slice(1).map((post) => (
-                        <a
-                          key={post.date}
-                          href={post.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group block rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-                        >
-                          {post.featuredImage?.node && (
-                            <div className="relative h-40 bg-zinc-100 dark:bg-zinc-800">
-                              <Image
-                                src={post.featuredImage.node.sourceUrl}
-                                alt={post.featuredImage.node.altText || stripHtml(post.title)}
-                                fill
-                                className="object-cover"
-                              />
-                            </div>
-                          )}
-                          <div className="p-6 md:p-8">
-                            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">
-                              {estimateReadTime(stripHtml(post.content))}
-                            </p>
-                            <h3 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-2 group-hover:opacity-60 transition-opacity">
-                              {stripHtml(post.title)}
-                            </h3>
-                            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                              {stripHtml(post.excerpt)}
-                            </p>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
-            </FadeIn>
-          </div>
-        </section>
-
-        {/* ── Work ── */}
-        <section id="work" className={sectionBase}>
-          <div className="max-w-7xl mx-auto px-6 md:px-10">
-            <FadeIn>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 mb-12 md:mb-16">
-                Work.
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50 mb-12 md:mb-16">
+                Projects.
               </h2>
               <ProjectsSection projects={projects} />
             </FadeIn>
           </div>
         </section>
 
-        {/* ── Services ── */}
-        <section id="services" className={sectionBase}>
+        {/* ── Blog ── */}
+        <section id="blog" className={sectionBase}>
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <FadeIn>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 mb-12 md:mb-16">
-                Services.
-              </h2>
-              <div className="flex flex-col">
-                {services.map((service, i) => (
-                  <div
-                    key={service.title}
-                    className={`grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-16 py-8 md:py-10 ${
-                      i !== 0 ? "border-t border-zinc-200 dark:border-zinc-800" : ""
-                    }`}
-                  >
-                    <h3 className="text-xl md:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-                      {service.title}
-                    </h3>
-                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                ))}
+              <div className="flex items-end justify-between mb-12 md:mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50">
+                  Blog.
+                </h2>
+                <a
+                  href="https://danishshakeel.me"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group no-underline inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
+                >
+View All
+                  <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
               </div>
 
-              <div className="mt-16">
-                <a
-                  href="#contact"
-                  className="text-5xl md:text-8xl font-bold tracking-tighter text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors underline-offset-[6px]"
-                >
-<KineticText as="span" text="Let's talk." />
-                </a>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {blogPosts.map((post) => (
+                  <a
+                    key={post.date}
+                    href={post.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group no-underline block card-lift rounded-2xl overflow-hidden"
+                  >
+                    {post.featuredImage?.node && (
+                      <div className="relative h-56 bg-zinc-100 dark:bg-zinc-800">
+                        <Image
+                          src={post.featuredImage.node.sourceUrl}
+                          alt={post.featuredImage.node.altText || stripHtml(post.title)}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 md:p-8">
+                      <h3 className="text-lg font-bold tracking-tight text-[#303030] dark:text-zinc-50 mb-1 group-hover:opacity-60 transition-opacity">
+                        {stripHtml(post.title)}
+                      </h3>
+                      <p className="text-sm text-zinc-500 mb-3">
+                        {estimateReadTime(stripHtml(post.content))}
+                      </p>
+                      <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                        {stripHtml(post.excerpt)}
+                      </p>
+                    </div>
+                  </a>
+                ))}
               </div>
             </FadeIn>
           </div>
@@ -258,14 +151,14 @@ View All
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <FadeIn>
               <div className="flex items-end justify-between mb-12 md:mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50">
+                <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50">
                   Research.
                 </h2>
                 <a
                   href="https://scholar.google.com/citations?user=QnC8JDQAAAAJ"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                  className="group no-underline inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
                 >
 View Google Scholar
                   <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -281,18 +174,18 @@ View Google Scholar
                       href={article.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex flex-col md:flex-row md:items-center justify-between gap-3 py-7 md:py-8"
+                      className="group no-underline flex flex-col md:flex-row md:items-center justify-between gap-3 py-7 md:py-8"
                     >
                       <div>
-                        <p className="font-semibold text-zinc-900 dark:text-zinc-50 group-hover:opacity-60 transition-opacity leading-snug">
+                        <p className="font-semibold text-[#303030] dark:text-zinc-50 group-hover:opacity-60 transition-opacity leading-snug">
                           {article.title}
                         </p>
-                        <p className="text-sm text-zinc-500 mt-1.5 font-mono">
+                        <p className="text-sm text-zinc-500 mt-1.5">
                           {article.authors} &middot; {article.year}
                         </p>
                       </div>
                       <ArrowUpRight
-                        className="shrink-0 text-zinc-400 dark:text-zinc-700 group-hover:text-zinc-900 dark:group-hover:text-zinc-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        className="shrink-0 text-zinc-400 dark:text-zinc-700 group-hover:text-[#303030] dark:group-hover:text-zinc-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       />
                     </a>
                   </li>
@@ -306,7 +199,7 @@ View Google Scholar
         <section id="talks" className={sectionBase}>
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <FadeIn>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 mb-12 md:mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50 mb-12 md:mb-16">
                 Talks.
               </h2>
               <TalksSection talks={talks} />
@@ -324,7 +217,7 @@ View Google Scholar
               <div className="flex flex-col min-[840px]:flex-row min-[840px]:justify-between gap-12 min-[840px]:gap-20">
                 {/* Left: info */}
                 <div className="min-[840px]:max-w-md">
-                  <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 leading-[0.95]">
+                  <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50 leading-[0.95]">
                     Let&apos;s work
                     <br />
                     together.
@@ -335,7 +228,7 @@ View Google Scholar
                   </p>
                   <a
                     href="mailto:hi@danishshakeel.me"
-                    className="mt-8 inline-flex items-center gap-2 text-xl md:text-2xl font-medium text-zinc-900 dark:text-zinc-50 hover:opacity-50 transition-opacity group"
+                    className="no-underline mt-8 inline-flex items-center gap-2 text-xl md:text-2xl font-medium text-[#303030] dark:text-zinc-50 hover:opacity-50 transition-opacity group"
                   >
                     hi@danishshakeel.me
                     <ArrowUpRight
@@ -366,44 +259,44 @@ View Google Scholar
               href="https://github.com/danish17"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+              className="hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
               aria-label="GitHub"
             >
-              <GithubLogo size={18} weight="fill" />
+              <GithubLogo size={22} weight="light" />
             </a>
             <a
               href="https://linkedin.com/in/danishshakeel"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+              className="hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
               aria-label="LinkedIn"
             >
-              <LinkedinLogo size={18} weight="fill" />
+              <LinkedinLogo size={22} weight="light" />
             </a>
             <a
               href="https://instagram.com/iamdanish17"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+              className="hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
               aria-label="Instagram"
             >
-              <InstagramLogo size={18} weight="fill" />
+              <InstagramLogo size={22} weight="light" />
             </a>
             <a
               href="https://danishshakeel.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+              className="hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
               aria-label="Blog"
             >
-              <Link size={18} weight="fill" />
+              <PenNib size={22} weight="light" />
             </a>
             <a
               href="mailto:hi@danishshakeel.me"
-              className="hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+              className="hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
               aria-label="Email"
             >
-              <EnvelopeSimple size={18} weight="fill" />
+              <EnvelopeSimple size={22} weight="light" />
             </a>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { X, ArrowUpRight } from "@phosphor-icons/react";
 import type { ITalk } from "../lib/types";
+import { Card } from "./Card";
 
 function stripHtml(html: string): string {
   return html
@@ -49,57 +50,56 @@ export function TalksSection({ talks }: { talks: ITalk[] }) {
     <>
       {/* ── Grid ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {talks.map((talk) => (
-          <button
-            key={talk.link}
-            type="button"
-            onClick={() => setSelected(talk)}
-            className="text-left rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors cursor-pointer"
-          >
-            <div className="relative h-44 bg-zinc-100 dark:bg-zinc-800">
-              {talk.featuredImage?.node && (
-                <Image
-                  src={talk.featuredImage.node.sourceUrl}
-                  alt={
-                    talk.featuredImage.node.altText ||
-                    stripHtml(talk.title)
-                  }
-                  fill
-                  className="object-cover"
-                />
-              )}
-            </div>
-            <div className="p-5 flex flex-col gap-3 flex-1">
-              <div>
-                <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-1.5">
-                  {new Date(talk.date).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </p>
-                <h3 className="text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-1.5">
-                  {stripHtml(talk.title)}
-                </h3>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
-                  {stripHtml(talk.content)}
-                </p>
+        {talks.map((talk) => {
+          // Only talks with slides have something the popup adds over the event page
+          const hasSlides = talk.content.includes(".pdf");
+          const eventUrl = talk.eventDetails?.eventDetails;
+          return (
+            <Card
+              key={talk.link}
+              href={hasSlides ? undefined : eventUrl}
+              onOpen={() => setSelected(talk)}
+              className="rounded-2xl overflow-hidden flex flex-col"
+            >
+              <div className="relative h-44 bg-zinc-100 dark:bg-zinc-800">
+                {talk.featuredImage?.node && (
+                  <Image
+                    src={talk.featuredImage.node.sourceUrl}
+                    alt={
+                      talk.featuredImage.node.altText ||
+                      stripHtml(talk.title)
+                    }
+                    fill
+                    className="object-cover"
+                  />
+                )}
               </div>
-              {talk.eventDetails?.eventDetails && (
-                <a
-                  href={talk.eventDetails.eventDetails}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="group inline-flex items-center gap-1 text-xs font-medium text-zinc-900 dark:text-zinc-50 hover:opacity-60 transition-opacity mt-auto"
-                >
-                  View Talk
-                  <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
-              )}
-            </div>
-          </button>
-        ))}
+              <div className="p-6 flex flex-col gap-3 flex-1">
+                <div>
+                  <h3 className="text-lg font-bold tracking-tight text-[#303030] dark:text-zinc-50 mb-1">
+                    {stripHtml(talk.title)}
+                  </h3>
+                  <p className="text-sm text-zinc-500 mb-2">
+                    {new Date(talk.date).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                    {stripHtml(talk.content.replace(/<a [^>]*>.*?<\/a>/g, ""))}
+                  </p>
+                </div>
+                {(hasSlides || eventUrl) && (
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-[#303030] dark:text-zinc-50 mt-auto">
+                    {hasSlides ? "View Slides" : "View Talk"}
+                    <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
+                )}
+              </div>
+            </Card>
+          );
+        })}
       </div>
 
       {/* ── Modal ── */}
@@ -118,7 +118,7 @@ export function TalksSection({ talks }: { talks: ITalk[] }) {
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 z-20 p-1.5 rounded-full bg-white dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              className="absolute top-4 right-4 z-20 p-1.5 rounded-full bg-white dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 hover:text-[#303030] dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="Close"
             >
               <X size={20} />
@@ -139,7 +139,7 @@ export function TalksSection({ talks }: { talks: ITalk[] }) {
             )}
 
             <div className="p-6 md:p-10">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#303030] dark:text-zinc-50 mb-3">
                 {stripHtml(selected.title)}
               </h2>
 
@@ -148,7 +148,7 @@ export function TalksSection({ talks }: { talks: ITalk[] }) {
                   href={selected.eventDetails.eventDetails}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-medium text-zinc-900 dark:text-zinc-50 hover:opacity-70 transition-opacity mb-6"
+                  className="no-underline inline-flex items-center gap-1 text-sm font-medium text-[#303030] dark:text-zinc-50 hover:opacity-70 transition-opacity mb-6"
                 >
                   View Talk
                   <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -157,10 +157,10 @@ export function TalksSection({ talks }: { talks: ITalk[] }) {
 
               <div
                 className="prose prose-zinc max-w-none
-                  prose-headings:text-zinc-900 dark:prose-headings:text-zinc-50 prose-headings:font-bold
+                  prose-headings:text-[#303030] dark:prose-headings:text-zinc-50 prose-headings:font-bold
                   prose-p:text-zinc-600 dark:prose-p:text-zinc-400 prose-p:leading-relaxed
                   prose-a:text-zinc-700 dark:prose-a:text-zinc-300 prose-a:underline
-                  prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200
+                  prose-strong:text-[#303030] dark:prose-strong:text-zinc-200
                   prose-code:text-zinc-700 dark:prose-code:text-zinc-300 prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
                   prose-pre:bg-zinc-50 dark:prose-pre:bg-zinc-900 prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-zinc-800
                   prose-img:rounded-xl

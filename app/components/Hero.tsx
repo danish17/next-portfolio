@@ -2,8 +2,17 @@
 import { useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { GithubLogo, LinkedinLogo, InstagramLogo, PenNib, EnvelopeSimple } from "./Icons";
 
 const MARQUEE_SEGMENTS = 6;
+
+const socials = [
+  { href: "https://github.com/danish17", label: "GitHub", Icon: GithubLogo },
+  { href: "https://linkedin.com/in/danishshakeel", label: "LinkedIn", Icon: LinkedinLogo },
+  { href: "https://instagram.com/iamdanish17", label: "Instagram", Icon: InstagramLogo },
+  { href: "https://danishshakeel.me", label: "Blog", Icon: PenNib },
+  { href: "mailto:hi@danishshakeel.me", label: "Email", Icon: EnvelopeSimple },
+];
 
 function MarqueeSegment() {
   return (
@@ -56,7 +65,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] overflow-x-hidden bg-[#FAFDF6] dark:bg-black pt-16"
+      className="relative min-h-[100dvh] overflow-x-hidden bg-(--hero-bg,#FAFDF6) dark:bg-(--hero-bg,black) pt-16"
     >
       {/* Full-bleed background photo */}
       <Image
@@ -65,13 +74,13 @@ export function Hero() {
         fill
         loading="eager"
         className="max-[2040px]:object-cover object-contain"
-        style={{ objectPosition: "center 30%", zIndex: 1 }}
+        style={{ objectPosition: "center 30%", zIndex: 1, opacity: "var(--hero-photo, 1)" }}
       />
 
       {/* Overlay — heavy light wash in light mode, dark tint in dark mode */}
       <div
         className="absolute inset-0 bg-[#FAFDF6]/45 dark:bg-black/35"
-        style={{ zIndex: 2 }}
+        style={{ zIndex: 2, opacity: "var(--hero-text, 1)" }}
       />
 
       {/*
@@ -89,17 +98,18 @@ export function Hero() {
           width: "100%",
           zIndex: 4,
           mixBlendMode: "difference",
+          opacity: "var(--hero-text, 1)",
         }}
       >
         <div
           ref={trackRef}
-          className="flex items-center whitespace-nowrap will-change-transform pointer-events-none"
+          className="flex items-center whitespace-nowrap will-change-transform pointer-events-none [--name-color:#cacdc6] dark:[--name-color:white]"
           style={{
             fontSize: "clamp(80px, 18vw, 260px)",
             fontWeight: 500,
             lineHeight: 1.1,
             letterSpacing: "-0.06em",
-            color: "rgb(255, 255, 255)",
+            color: "var(--name-color)",
             userSelect: "none",
             WebkitUserSelect: "none",
             paddingBlock: "0.15em",
@@ -122,21 +132,24 @@ export function Hero() {
         {...fade(0.5)}
         className="absolute z-10 inset-x-0 bottom-5 md:bottom-8 px-5 md:px-6 flex flex-col md:flex-row md:justify-between md:items-end gap-4 md:gap-0"
       >
-        <span
-          className="text-zinc-800 dark:text-white"
-          style={{
-            fontSize: "11px",
-            fontWeight: 400,
-            letterSpacing: "0.15em",
-            textTransform: "uppercase",
-          }}
-        >
-          Web // AI // SaaS // Product // Consulting
-        </span>
+        <div className="flex items-center gap-5 text-[#303030] dark:text-white opacity-(--hero-text,1)">
+          {socials.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="hover:opacity-60 transition-opacity"
+            >
+              <Icon size={28} weight="light" />
+            </a>
+          ))}
+        </div>
 
-        <div className="md:text-right">
+        <div className="md:text-right opacity-(--hero-text,1)">
           <div
-            className="text-zinc-800 dark:text-white"
+            className="text-[#303030] dark:text-white"
             style={{
               fontSize: "clamp(22px, 3.5vw, 42px)",
               fontWeight: 300,
@@ -147,7 +160,7 @@ export function Hero() {
             Entrepreneur & Engineer
           </div>
           <div
-            className="text-zinc-800 dark:text-white"
+            className="text-[#303030] dark:text-white"
             style={{
               fontSize: "clamp(22px, 3.5vw, 42px)",
               fontWeight: 300,

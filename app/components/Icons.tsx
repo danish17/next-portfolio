@@ -4,7 +4,7 @@ export {
   GithubLogo,
   LinkedinLogo,
   InstagramLogo,
-  Link,
+  PenNib,
   EnvelopeSimple,
   FileText,
 } from "@phosphor-icons/react";

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { GithubLogo, LinkedinLogo, InstagramLogo, Link as LinkIcon, FileText, EnvelopeSimple } from "./Icons";
+import { GithubLogo, LinkedinLogo, InstagramLogo, PenNib, FileText, EnvelopeSimple } from "./Icons";
 import { FadeIn } from "./FadeIn";
 import Link from "next/link";
 
@@ -21,7 +21,7 @@ const socialLinks = [
   },
   {
     href: "https://danishshakeel.me",
-    icon: LinkIcon,
+    icon: PenNib,
     label: "Blog",
   },
   {
@@ -43,7 +43,7 @@ export function About() {
         <FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-start">
             <div className="flex flex-col gap-6">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-[#303030] dark:text-zinc-50">
                 About Me.
               </h2>
               <div className="flex flex-col gap-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -52,7 +52,7 @@ export function About() {
                   <Link
                     href="https://seatbase.io"
                     target="_blank"
-                    className="text-zinc-800 dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                    className="text-[#303030] dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
                   >
                     seatbase Technologies
                   </Link>
@@ -63,7 +63,7 @@ export function About() {
                   <Link
                     href="https://getalesia.com"
                     target="_blank"
-                    className="text-zinc-800 dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                    className="text-[#303030] dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
                   >
                     Alesia, the on-device AI firewall
                   </Link>{" "}
@@ -75,7 +75,7 @@ export function About() {
                   <Link
                     href="https://en.wikipedia.org/wiki/Kashmir"
                     target="_blank"
-                    className="text-zinc-800 dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                    className="text-[#303030] dark:text-zinc-200 underline decoration-dotted underline-offset-2 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
                   >
                     Kashmir
                   </Link>{" "}
@@ -92,9 +92,9 @@ export function About() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-[#303030] dark:hover:text-zinc-50 transition-colors"
                   >
-                    <Icon size={16} weight="fill" />
+                    <Icon size={20} weight="light" />
                     {label}
                   </a>
                 ))}

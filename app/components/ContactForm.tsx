@@ -115,31 +115,31 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="cf-name" className="text-xs font-mono uppercase tracking-widest text-zinc-500">Name</label>
+        <label htmlFor="cf-name" className="text-xs uppercase tracking-widest text-zinc-500">Name</label>
         <input
           id="cf-name" type="text" required value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-[#303030] dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
           placeholder="Your name"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="cf-email" className="text-xs font-mono uppercase tracking-widest text-zinc-500">Email</label>
+        <label htmlFor="cf-email" className="text-xs uppercase tracking-widest text-zinc-500">Email</label>
         <input
           id="cf-email" type="email" required value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
+          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-[#303030] dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
           placeholder="you@example.com"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="cf-message" className="text-xs font-mono uppercase tracking-widest text-zinc-500">Message</label>
+        <label htmlFor="cf-message" className="text-xs uppercase tracking-widest text-zinc-500">Message</label>
         <textarea
           id="cf-message" required rows={4} value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors resize-none"
+          className="w-full px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-[#303030] dark:text-zinc-50 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors resize-none"
           placeholder="What are you reaching out about?"
         />
       </div>

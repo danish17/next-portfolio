@@ -41,7 +41,7 @@ export function FooterEgg() {
     <button
       type="button"
       onClick={cycle}
-      className="text-left hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors cursor-pointer select-none"
+      className="text-left hover:text-[#303030] dark:hover:text-zinc-50 transition-colors cursor-pointer select-none"
     >
       {titles[index]}
     </button>

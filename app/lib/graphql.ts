@@ -4,7 +4,7 @@ const GRAPHQL_ENDPOINT = "https://danishshakeel.me/graphql";
 
 const GET_RECENT_POSTS_QUERY = `
   query GetRecentPosts {
-    posts(first: 3) {
+    posts(first: 4) {
       nodes {
         author {
           node {

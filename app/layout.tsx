@@ -22,14 +22,14 @@ const cormorantSC = Cormorant_SC({
 });
 
 export const metadata: Metadata = {
-  title: "Danish Shakeel — Co-Founder & CTO, Engineer and Educator",
+  title: "Danish Shakeel | Co-Founder & CTO, Engineer and Educator",
   description:
     "I am an award-winning software engineer who loves to solve complex engineering problems and help businesses achieve their goals. I can help you take your business to new digital heights with enterprise-grade solutions specially crafted for your needs.",
   metadataBase: new URL("https://iamdani.sh"),
   openGraph: {
     type: "website",
     url: "https://iamdani.sh",
-    title: "Danish Shakeel — Co-Founder & CTO, Engineer and Educator",
+    title: "Danish Shakeel | Co-Founder & CTO, Engineer and Educator",
     description:
       "I am an award-winning software engineer who loves to solve complex engineering problems and help businesses achieve their goals. I can help you take your business to new digital heights with enterprise-grade solutions specially crafted for your needs.",
     images: [{ url: "/og-meta-img.jpeg" }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Danish Shakeel — Co-Founder & CTO, Engineer and Educator",
+    title: "Danish Shakeel | Co-Founder & CTO, Engineer and Educator",
     description:
       "I am an award-winning software engineer who loves to solve complex engineering problems and help businesses achieve their goals. I can help you take your business to new digital heights with enterprise-grade solutions specially crafted for your needs.",
     images: ["/og-meta-img.jpeg"],
@@ -117,7 +117,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${cormorantSC.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#FAFDF6] dark:bg-black text-zinc-900 dark:text-zinc-50">
+      <body className="min-h-full flex flex-col bg-[#FAFDF6] dark:bg-black text-[#303030] dark:text-zinc-50">
         <ThemeProvider>
           <SmoothScroll />
           {children}

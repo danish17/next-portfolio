@@ -5,9 +5,8 @@ import { useTheme } from "./ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
+  { label: "Projects", href: "#projects" },
   { label: "Blog", href: "#blog" },
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
   { label: "Research", href: "#research" },
   { label: "Talks", href: "#talks" },
   { label: "About", href: "#about" },
@@ -69,7 +68,7 @@ export function Nav() {
 
   // Active section tracking
   useEffect(() => {
-    const ids = ["blog", "work", "services", "research", "talks", "about", "contact"];
+    const ids = ["projects", "blog", "research", "talks", "about", "contact"];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
 
@@ -116,21 +115,22 @@ export function Nav() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-500 ${
-          scrolled || menuOpen
-            ? "bg-[#FAFDF6]/80 dark:bg-black/50 backdrop-blur-md"
-            : "bg-transparent"
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 h-16">
+        {/* Taller than the header so the tint and blur can fade out instead of ending in an edge */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-linear-to-b from-[#FAFDF6] via-[#FAFDF6]/75 to-transparent dark:from-black dark:via-black/65 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_45%,transparent)] transition-opacity duration-500 ${
+            scrolled || menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-full flex items-center justify-between">
           <a
             href="#hero"
             onClick={() => { setMenuOpen(false); setActiveSection(""); }}
-            className={`text-[11px] uppercase tracking-[0.18em] font-medium transition-opacity hover:opacity-60 cursor-pointer ${
+            className={`no-underline text-[11px] uppercase tracking-[0.18em] font-medium transition-opacity hover:opacity-60 cursor-pointer ${
               scrolled || menuOpen
-                ? "text-zinc-900 dark:text-zinc-50"
-                : "text-zinc-800 dark:text-white"
+                ? "text-[#303030] dark:text-zinc-50"
+                : "text-[#303030] dark:text-white"
             }`}
           >
             Danish Shakeel
@@ -146,8 +146,8 @@ export function Nav() {
                   href={href}
                   className={`relative text-[11px] uppercase tracking-[0.18em] font-medium transition-colors ${
                     active
-                      ? "text-zinc-900 dark:text-zinc-50"
-                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50"
+                      ? "no-underline text-[#303030] dark:text-zinc-50"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-[#303030] dark:hover:text-zinc-50"
                   }`}
                 >
                   {label}
@@ -166,8 +166,8 @@ export function Nav() {
               duration={600}
               className={`rounded cursor-pointer transition-colors text-base ${
                 scrolled
-                  ? "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50"
-                  : "text-zinc-800 dark:text-white hover:opacity-70"
+                  ? "text-zinc-500 dark:text-zinc-400 hover:text-[#303030] dark:hover:text-zinc-50"
+                  : "text-[#303030] dark:text-white hover:opacity-70"
               }`}
               aria-label={`Theme: ${theme}`}
               title={`${theme} → ${theme === "light" ? "dark" : theme === "dark" ? "system" : "light"}`}
@@ -180,8 +180,8 @@ export function Nav() {
             onClick={() => setMenuOpen(!menuOpen)}
             className={`min-[840px]:hidden p-1 -mr-1 transition-colors ${
               scrolled || menuOpen
-                ? "text-zinc-900 dark:text-zinc-50"
-                : "text-zinc-800 dark:text-white"
+                ? "text-[#303030] dark:text-zinc-50"
+                : "text-[#303030] dark:text-white"
             }`}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
@@ -243,7 +243,7 @@ export function Nav() {
                   href={href}
                   variants={itemVariants}
                   onClick={() => setMenuOpen(false)}
-                  className="text-xl uppercase tracking-[0.18em] font-medium text-zinc-900 dark:text-zinc-50 hover:opacity-60 transition-opacity"
+                  className="text-xl uppercase tracking-[0.18em] font-medium text-[#303030] dark:text-zinc-50 hover:opacity-60 transition-opacity"
                 >
                   {label}
                 </motion.a>
@@ -253,7 +253,7 @@ export function Nav() {
               <ThemeToggle
                 onClick={cycleTheme}
                 duration={600}
-                className="rounded cursor-pointer transition-colors text-2xl text-zinc-900 dark:text-zinc-50"
+                className="rounded cursor-pointer transition-colors text-2xl text-[#303030] dark:text-zinc-50"
                 aria-label={`Theme: ${theme}`}
               />
             </motion.div>
